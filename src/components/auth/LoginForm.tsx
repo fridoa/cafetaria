@@ -2,12 +2,16 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function LoginForm({ className, ...props }: React.ComponentProps<"form">) {
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <form className={cn("flex flex-col gap-6", className)} {...props}>
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-2xl font-bold">Login to your account</h1>
+        <h1 className="text-3xl font-bold">Login to your account</h1>
         <p className="text-muted-foreground text-sm text-balance">Enter your email below to login to your account</p>
       </div>
       <div className="grid gap-6">
@@ -18,13 +22,20 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
         <div className="grid gap-3">
           <div className="flex items-center">
             <Label htmlFor="password">Password</Label>
-            <a href="#" className="ml-auto text-sm underline-offset-4 hover:underline">
-              Forgot your password?
-            </a>
           </div>
-          <Input id="password" type="password" required />
+          <div className="relative">
+            <Input id="password" type={showPassword ? "text" : "password"} required />
+            <button
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 cursor-pointer"
+              onClick={() => setShowPassword((prev) => !prev)}
+              tabIndex={-1}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
         </div>
-        <Button type="submit" className="w-full">
+        <Button type="submit" variant="green" className="w-full">
           Login
         </Button>
         <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
@@ -40,11 +51,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
           Login with GitHub
         </Button>
       </div>
-      <div className="text-center text-sm">
+      <div className="text-center text-sm ">
         Don&apos;t have an account?{" "}
-        <a href="#" className="underline underline-offset-4">
-          Sign up
-        </a>
+        <Link to="/register" className="text-[#8A0000] hover:text-[#3B060A] transition-colors underline underline-offset-4 font-semibold">
+          Register
+        </Link>
       </div>
     </form>
   );

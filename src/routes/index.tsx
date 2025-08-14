@@ -1,7 +1,9 @@
 import AuthLayout from "@/components/auth/AuthLayout";
 import HomePage from "@/pages/Home";
-import Login from "@/pages/Login/Login";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LoginPage from "@/pages/Login";
+import RegisterPage from "@/pages/Register";
+
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function RouteApp() {
   return (
@@ -9,7 +11,8 @@ function RouteApp() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route element={<AuthLayout />}>
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
